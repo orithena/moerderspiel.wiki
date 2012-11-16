@@ -30,4 +30,7 @@ Needed debian/ubuntu packages: `python-dateutil python-genshi python-yapgvb texl
 
 ### Dependency problems that may arise
 
-Some python modules may not be packaged for your distribution. Use pip (from package python-pip) to install these modules. If you find `yapgvb` packaged for using the Boost lib, use it! (this means less bugs in the graph generation).
+Some python modules may not be packaged for your distribution (I suspect `yapgvb` and `twython`). Use `pip` (from package python-pip) to install these modules. If you find `yapgvb` packaged for using the Boost lib, use it (this means less bugs in the graph generation).
+
+    # pip install twython
+    # pip install yapgvb
