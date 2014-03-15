@@ -15,8 +15,6 @@ Here's a sample Virtual Host Config:
         ServerName 3rdld.sld.tld
         Options ExecCGI Includes MultiViews SymLinksIfOwnerMatch
         AddDefaultCharset utf-8
-        IndexOptions +SuppressHTMLPreamble
-        HeaderName /.header.html
         <Directory /path/to/docroot/>
                 # check whether you checked out the .htaccess, else this is useless
                 AllowOverride All
