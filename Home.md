@@ -2,6 +2,8 @@ Welcome to the moerderspiel wiki!
 
 # Install
 
+Packages needed: apache2 libapache2-mod-python
+
 Take an Apache with mod_python and mod_rewrite enabled. Put the moerderspiel files in some virtual host's DocumentRoot where AllowOverride is enabled (a subdir of a DocumentRoot might also work, but is not tested yet).
 
 Here's a sample Virtual Host Config:
