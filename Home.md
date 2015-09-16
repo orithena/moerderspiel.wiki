@@ -2,24 +2,35 @@ Welcome to the moerderspiel wiki!
 
 # Install
 
-Packages needed: apache2 libapache2-mod-python
+Packages needed: apache2 libapache2-mod-wsgi
 
-Take an Apache with mod_python and mod_rewrite enabled. Put the moerderspiel files in some virtual host's DocumentRoot where AllowOverride is enabled (a subdir of a DocumentRoot might also work, but is not tested yet).
+Take an Apache with mod_wsgi enabled. Put the moerderspiel files in some virtual host's DocumentRoot where AllowOverride is enabled (a subdir of a DocumentRoot might also work, but is not tested yet).
 
 Here's a sample Virtual Host Config:
 
-    <VirtualHost IP.ADD.R.ESS:80>
-        ServerAdmin me@example.org
-        # the moerderspiel.py needs to reside directly in the docroot
-        DocumentRoot /path/to/docroot/
-        ServerName 3rdld.sld.tld
+
+    <VirtualHost IP.ADD.RE.SS:80>
+        ServerAdmin user@host.name
+        ServerName moerder.host.name
+        DocumentRoot /path/to/moerderspiel/
         Options ExecCGI Includes MultiViews SymLinksIfOwnerMatch
         AddDefaultCharset utf-8
-        <Directory /path/to/docroot/>
-                # check whether you checked out the .htaccess, else this is useless
+        IndexOptions +SuppressHTMLPreamble
+        HeaderName /.header.html
+        ErrorLog /var/log/apache2/host.name-error.log
+        CustomLog /var/log/apache2/host.name-access.log combined
+
+        WSGIDaemonProcess moerderspiel user=USER group=GROUP threads=2
+        WSGIScriptAlias / /path/to/moerderspiel/moerderspiel.wsgi
+
+        <Directory /path/to/moerderspiel>
                 AllowOverride All
-        </Directory>            
-        # or AllowOverride None and copy the contents of the project's .htaccess here
+                WSGIProcessGroup moerderspiel
+                WSGIApplicationGroup %{GLOBAL}
+                WSGIScriptReloading On
+                Order deny,allow
+                Allow from all
+        </Directory>
     </VirtualHost>
 
 # Dependencies
